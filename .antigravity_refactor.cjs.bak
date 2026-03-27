@@ -1,0 +1,34 @@
+const fs = require('fs');
+const path = require('path');
+
+const files = [
+  'features/programs/programs-page.tsx',
+  'features/our-story/our-story-page.tsx',
+  'features/landing/landing-page.tsx',
+  'features/impact/impact-page.tsx',
+  'features/donate/donate-page.tsx',
+  'features/empowerment/empowerment-page.tsx',
+  'features/community/community-page.tsx',
+  'features/climate/climate-page.tsx',
+  'features/capacity-building/capacity-building-page.tsx'
+];
+
+for (const relPath of files) {
+  const fullPath = path.join(__dirname, relPath);
+  if (fs.existsSync(fullPath)) {
+    let content = fs.readFileSync(fullPath, 'utf8');
+    
+    // Remove imports
+    content = content.replace(/import\s+\{\s*Navbar\s*\}\s*from\s+.*?;\r?\n/, '');
+    content = content.replace(/import\s+\{\s*Footer\s*\}\s*from\s+.*?;\r?\n/, '');
+    
+    // Remove components along with whitespace
+    content = content.replace(/^[ \t]*<Navbar \/>\s*\r?\n/m, '');
+    content = content.replace(/^[ \t]*<Footer \/>\s*\r?\n/m, '');
+    
+    fs.writeFileSync(fullPath, content);
+    console.log('Processed', relPath);
+  } else {
+    console.error('File not found:', relPath);
+  }
+}
