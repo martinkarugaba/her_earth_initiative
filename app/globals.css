@@ -1,0 +1,313 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-sans);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  --font-body: "Plus Jakarta Sans", sans-serif;
+  --font-headline: "Plus Jakarta Sans", sans-serif;
+
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --radius: 0.625rem;
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+}
+
+/* ─── BPF Brand Tokens (v2) ───────────────────────────────────────────── */
+:root {
+  --bpf-primary:                   #003925;
+  --bpf-primary-container:         #0f5238;
+  --bpf-primary-fixed:             #b0f1cd;
+  --bpf-primary-fixed-dim:         #95d4b2;
+  --bpf-on-primary:                #ffffff;
+  --bpf-on-primary-container:      #85c4a2;
+  --bpf-on-primary-fixed:          #002113;
+  --bpf-on-primary-fixed-variant:  #0d5137;
+  --bpf-inverse-primary:           #95d4b2;
+
+  --bpf-secondary:                 #904d00;
+  --bpf-secondary-fixed:           #ffdcc3;
+  --bpf-secondary-fixed-dim:       #ffb77d;
+  --bpf-secondary-container:       #fe932c;
+  --bpf-on-secondary:              #ffffff;
+  --bpf-on-secondary-container:    #663500;
+  --bpf-on-secondary-fixed:        #2f1500;
+  --bpf-on-secondary-fixed-variant:#6e3900;
+
+  --bpf-tertiary:                  #552021;
+  --bpf-tertiary-container:        #713636;
+  --bpf-tertiary-fixed:            #ffdad8;
+  --bpf-tertiary-fixed-dim:        #ffb3b1;
+  --bpf-on-tertiary:               #ffffff;
+  --bpf-on-tertiary-container:     #f2a19f;
+  --bpf-on-tertiary-fixed:         #390b0d;
+  --bpf-on-tertiary-fixed-variant: #703535;
+
+  --bpf-background:                #faf9f5;
+  --bpf-surface:                   #faf9f5;
+  --bpf-surface-bright:            #faf9f5;
+  --bpf-surface-dim:               #dbdad6;
+  --bpf-surface-variant:           #e3e2df;
+  --bpf-surface-container-lowest:  #ffffff;
+  --bpf-surface-container-low:     #f4f4f0;
+  --bpf-surface-container:         #efeeea;
+  --bpf-surface-container-high:    #e9e8e4;
+  --bpf-surface-container-highest: #e3e2df;
+  --bpf-on-surface:                #1b1c1a;
+  --bpf-on-surface-variant:        #404943;
+  --bpf-on-background:             #1b1c1a;
+  --bpf-inverse-surface:           #2f312e;
+  --bpf-inverse-on-surface:        #f2f1ed;
+
+  --bpf-outline:                   #707973;
+  --bpf-outline-variant:           #bfc9c1;
+  --bpf-error:                     #ba1a1a;
+  --bpf-error-container:           #ffdad6;
+  --bpf-on-error:                  #ffffff;
+  --bpf-on-error-container:        #93000a;
+  --bpf-surface-tint:              #2c694e;
+}
+
+/* ─── BPF Tailwind v4 Theme Extensions ──────────────────────────────── */
+@theme inline {
+  --color-bpf-primary: var(--bpf-primary);
+  --color-bpf-primary-container: var(--bpf-primary-container);
+  --color-bpf-primary-fixed: var(--bpf-primary-fixed);
+  --color-bpf-primary-fixed-dim: var(--bpf-primary-fixed-dim);
+  --color-bpf-on-primary: var(--bpf-on-primary);
+  --color-bpf-on-primary-container: var(--bpf-on-primary-container);
+  --color-bpf-on-primary-fixed: var(--bpf-on-primary-fixed);
+  --color-bpf-on-primary-fixed-variant: var(--bpf-on-primary-fixed-variant);
+  --color-bpf-inverse-primary: var(--bpf-inverse-primary);
+
+  --color-bpf-secondary: var(--bpf-secondary);
+  --color-bpf-secondary-fixed: var(--bpf-secondary-fixed);
+  --color-bpf-secondary-fixed-dim: var(--bpf-secondary-fixed-dim);
+  --color-bpf-secondary-container: var(--bpf-secondary-container);
+  --color-bpf-on-secondary: var(--bpf-on-secondary);
+  --color-bpf-on-secondary-container: var(--bpf-on-secondary-container);
+  --color-bpf-on-secondary-fixed: var(--bpf-on-secondary-fixed);
+  --color-bpf-on-secondary-fixed-variant: var(--bpf-on-secondary-fixed-variant);
+
+  --color-bpf-tertiary: var(--bpf-tertiary);
+  --color-bpf-tertiary-container: var(--bpf-tertiary-container);
+  --color-bpf-tertiary-fixed: var(--bpf-tertiary-fixed);
+  --color-bpf-tertiary-fixed-dim: var(--bpf-tertiary-fixed-dim);
+  --color-bpf-on-tertiary: var(--bpf-on-tertiary);
+  --color-bpf-on-tertiary-container: var(--bpf-on-tertiary-container);
+  --color-bpf-on-tertiary-fixed: var(--bpf-on-tertiary-fixed);
+  --color-bpf-on-tertiary-fixed-variant: var(--bpf-on-tertiary-fixed-variant);
+
+  --color-bpf-background: var(--bpf-background);
+  --color-bpf-surface: var(--bpf-surface);
+  --color-bpf-surface-bright: var(--bpf-surface-bright);
+  --color-bpf-surface-dim: var(--bpf-surface-dim);
+  --color-bpf-surface-variant: var(--bpf-surface-variant);
+  --color-bpf-surface-container-lowest: var(--bpf-surface-container-lowest);
+  --color-bpf-surface-container-low: var(--bpf-surface-container-low);
+  --color-bpf-surface-container: var(--bpf-surface-container);
+  --color-bpf-surface-container-high: var(--bpf-surface-container-high);
+  --color-bpf-surface-container-highest: var(--bpf-surface-container-highest);
+  --color-bpf-on-surface: var(--bpf-on-surface);
+  --color-bpf-on-surface-variant: var(--bpf-on-surface-variant);
+  --color-bpf-on-background: var(--bpf-on-background);
+  --color-bpf-inverse-surface: var(--bpf-inverse-surface);
+  --color-bpf-inverse-on-surface: var(--bpf-inverse-on-surface);
+
+  --color-bpf-outline: var(--bpf-outline);
+  --color-bpf-outline-variant: var(--bpf-outline-variant);
+  --color-bpf-error: var(--bpf-error);
+  --color-bpf-error-container: var(--bpf-error-container);
+  --color-bpf-on-error: var(--bpf-on-error);
+  --color-bpf-on-error-container: var(--bpf-on-error-container);
+  --color-bpf-surface-tint: var(--bpf-surface-tint);
+}
+
+/* Font utilities */
+.font-headline { font-family: var(--font-headline), 'Plus Jakarta Sans', sans-serif; }
+.font-body     { font-family: var(--font-body),     'Plus Jakarta Sans', sans-serif; }
+
+/* ─── Material Symbols ─────────────────────────────────────────────── */
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+/* ─── BPF Design System Utilities ──────────────────────────────────── */
+
+/* Organic leaf shapes (alternating rounded corners) */
+.leaf-shape-tl-br {
+  border-top-left-radius: 6rem;
+  border-bottom-right-radius: 6rem;
+}
+.leaf-shape-tr-bl {
+  border-top-right-radius: 6rem;
+  border-bottom-left-radius: 6rem;
+}
+
+/* Editorial ambient shadow (tinted, ultra-diffused per DESIGN.md) */
+.editorial-shadow {
+  box-shadow: 0 20px 40px rgba(27, 28, 25, 0.06);
+}
+
+/* Signature CTA gradient (primary → primary-container at 135°) */
+.signature-gradient {
+  background: linear-gradient(135deg, var(--bpf-primary) 0%, var(--bpf-primary-container) 100%);
+}
+
+/* Arch / pill shapes */
+.arch-shape { border-radius: 12rem 12rem 2.5rem 2.5rem; }
+.arch-top   { border-top-left-radius: 12rem; border-top-right-radius: 12rem; }
+
+/* Organic blob for decorative background blurs */
+.organic-blob { border-radius: 63% 37% 54% 46% / 55% 48% 52% 45%; }
+
+/* Dot pattern overlay */
+.pattern-dots {
+  background-image: radial-gradient(currentColor 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Leaf card shapes (asymmetric pill cards) */
+.leaf-card         { border-radius: 1.5rem 8rem 1.5rem 8rem; }
+.leaf-card-reverse { border-radius: 8rem 1.5rem 8rem 1.5rem; }
+
+/* Organic blob masks */
+.organic-mask-1 { border-radius: 8rem 2rem 8rem 2rem; }
+.organic-mask-2 { border-radius: 2rem 8rem 2rem 8rem; }
+
+/* Glassmorphism card */
+.glass-card {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+}
+
+/* Leaf shape (botanical silhouette) */
+.leaf-shape {
+  border-radius: 0 100% 0 100% / 0 100% 0 100%;
+}
+
+/* Leaf shape variants */
+.leaf-shape-1 { border-radius: 3rem 0.5rem 3rem 0.5rem; }
+.leaf-shape-2 { border-radius: 0.5rem 3rem 0.5rem 3rem; }
+
+/* Organic mask (asymmetric botanical) */
+.organic-mask { border-radius: 6rem 6rem 0.5rem 6rem; }
