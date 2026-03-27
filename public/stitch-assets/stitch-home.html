@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "tertiary-fixed-dim": "#d3c5a9",
+              "surface-tint": "#496800",
+              "on-primary-container": "#faffe7",
+              "surface-dim": "#dbdad5",
+              "on-primary-fixed": "#131f00",
+              "on-tertiary-fixed": "#221b09",
+              "background": "#faf9f4",
+              "tertiary": "#655b44",
+              "surface-bright": "#faf9f4",
+              "secondary-fixed-dim": "#ffb599",
+              "surface-container-highest": "#e3e3de",
+              "secondary-fixed": "#ffdbce",
+              "outline": "#747967",
+              "error-container": "#ffdad6",
+              "on-tertiary": "#ffffff",
+              "error": "#ba1a1a",
+              "on-secondary-fixed": "#370e00",
+              "primary-fixed-dim": "#add461",
+              "on-primary": "#ffffff",
+              "tertiary-fixed": "#efe1c4",
+              "secondary": "#974726",
+              "on-surface": "#1b1c19",
+              "surface-variant": "#e3e3de",
+              "surface": "#faf9f4",
+              "primary": "#476500",
+              "on-secondary-fixed-variant": "#793010",
+              "on-surface-variant": "#444939",
+              "tertiary-container": "#7e745b",
+              "on-secondary-container": "#772f0f",
+              "inverse-primary": "#add461",
+              "surface-container-low": "#f5f4ef",
+              "on-tertiary-fixed-variant": "#4f4630",
+              "surface-container-lowest": "#ffffff",
+              "outline-variant": "#c4c9b4",
+              "secondary-container": "#ff9971",
+              "inverse-surface": "#30312e",
+              "on-tertiary-container": "#fffbff",
+              "primary-fixed": "#c8f17a",
+              "on-background": "#1b1c19",
+              "primary-container": "#5d7f13",
+              "inverse-on-surface": "#f2f1ec",
+              "on-primary-fixed-variant": "#364e00",
+              "surface-container-high": "#e9e8e3",
+              "surface-container": "#efeee9",
+              "on-error": "#ffffff",
+              "on-error-container": "#93000a",
+              "on-secondary": "#ffffff"
+            },
+            fontFamily: {
+              "headline": ["Plus Jakarta Sans"],
+              "body": ["Plus Jakarta Sans"],
+              "label": ["Plus Jakarta Sans"]
+            },
+            borderRadius: {"DEFAULT": "1.5rem", "lg": "2.5rem", "xl": "3.5rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      .leaf-shape-tl-br {
+        border-top-left-radius: 6rem;
+        border-bottom-right-radius: 6rem;
+      }
+      .leaf-shape-tr-bl {
+        border-top-right-radius: 6rem;
+        border-bottom-left-radius: 6rem;
+      }
+      .editorial-shadow {
+        box-shadow: 0 20px 40px rgba(27, 28, 25, 0.06);
+      }
+      .signature-gradient {
+        background: linear-gradient(135deg, #476500 0%, #5d7f13 100%);
+      }
+      .arch-shape {
+        border-radius: 12rem 12rem 2.5rem 2.5rem;
+      }
+      .organic-blob {
+        border-radius: 63% 37% 54% 46% / 55% 48% 52% 45%;
+      }
+      .pattern-dots {
+        background-image: radial-gradient(currentColor 1px, transparent 1px);
+        background-size: 20px 20px;
+      }
+      .arch-top {
+        border-top-left-radius: 12rem;
+        border-top-right-radius: 12rem;
+      }
+      .leaf-card {
+        border-radius: 1.5rem 8rem 1.5rem 8rem;
+      }
+      .leaf-card-reverse {
+        border-radius: 8rem 1.5rem 8rem 1.5rem;
+      }
+    </style>
+</head>
+<body class="bg-background font-body text-on-surface selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-white/80 dark:bg-stone-900/80 backdrop-blur-md">
+<div class="max-w-7xl mx-auto px-8 py-4 flex justify-between items-center">
+<div class="text-2xl font-bold tracking-tighter text-lime-900 dark:text-lime-100 font-headline">
+            Blessed Pillars
+        </div>
+<div class="hidden md:flex gap-8 items-center">
+<a class="text-stone-600 dark:text-stone-400 font-medium font-plus-jakarta-sans text-sm tracking-wide uppercase hover:text-lime-900 dark:hover:text-lime-100 transition-colors duration-300" href="#">Our Story</a>
+<a class="text-stone-600 dark:text-stone-400 font-medium font-plus-jakarta-sans text-sm tracking-wide uppercase hover:text-lime-900 dark:hover:text-lime-100 transition-colors duration-300" href="#">Impact</a>
+<a class="text-stone-600 dark:text-stone-400 font-medium font-plus-jakarta-sans text-sm tracking-wide uppercase hover:text-lime-900 dark:hover:text-lime-100 transition-colors duration-300" href="#programs">Programs</a>
+<a class="text-stone-600 dark:text-stone-400 font-medium font-plus-jakarta-sans text-sm tracking-wide uppercase hover:text-lime-900 dark:hover:text-lime-100 transition-colors duration-300" href="#">Community</a>
+</div>
+<div class="flex items-center gap-4">
+<button class="bg-primary text-on-primary px-6 py-2.5 rounded-full font-bold text-sm signature-gradient scale-95 active:scale-100 transition-transform">
+                Donate
+            </button>
+<button class="md:hidden text-lime-800">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</div>
+</nav>
+<main class="pt-24 overflow-x-hidden">
+<!-- Hero Section -->
+<section class="relative max-w-7xl mx-auto px-8 py-16 md:py-32 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+<div class="z-10">
+<div class="inline-block px-4 py-1.5 bg-primary-fixed text-on-primary-fixed rounded-full text-xs font-bold tracking-widest uppercase mb-6">
+                Women-Led Growth
+            </div>
+<h1 class="text-5xl md:text-7xl font-extrabold tracking-tight leading-[1.1] mb-8 text-on-surface font-headline">
+                Cultivating <span class="text-primary italic">sustainable</span> futures through empathy.
+            </h1>
+<p class="text-lg md:text-xl text-on-surface-variant leading-relaxed max-w-xl mb-10">
+                Blessed Pillars Foundation empowers communities by weaving together traditional wisdom and modern innovation to create lasting social impact.
+            </p>
+<div class="flex flex-wrap gap-4">
+<button class="px-8 py-4 bg-primary text-on-primary rounded-full font-bold signature-gradient editorial-shadow hover:opacity-90 transition-opacity">
+                    Join Our Mission
+                </button>
+<a class="px-8 py-4 text-primary font-bold flex items-center gap-2 hover:translate-x-1 transition-transform" href="#programs">
+                    Explore Our Programs
+                    <span class="material-symbols-outlined">arrow_forward</span>
+</a>
+</div>
+</div>
+<!-- Asymmetric Hero Visuals -->
+<div class="relative">
+<div class="absolute -top-12 -right-12 w-64 h-64 bg-secondary-fixed rounded-full mix-blend-multiply filter blur-3xl opacity-30"></div>
+<div class="relative z-10 grid grid-cols-2 gap-4">
+<div class="leaf-shape-tl-br overflow-hidden editorial-shadow h-80">
+<img alt="Confident woman professional in community leadership" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCBNgjdoOBkCurUrEu8BZZF9sF6_9yteNFvDmnx15tXOBbmoDMv9IPLkzr8UXH7S2N1mmoHERkd85-S9xkMMMX0ZRU2GiKlZrAsxXUyh7jy2uQPtUO9R2VmCXqeBxP-qfk33jW5-8KXtxgJltnoP6xegaFxT2yc6j4hOOcbud74tPS2hUMWjcG0PstvaSLCko_yhv_UvjjL4iBrYFS5OBdx9hZtLJ4O3WdGU6OtrfdOJujCNAkglcvJSR_0iyPt1i2Jw4uJZ1c0UScF"/>
+</div>
+<div class="leaf-shape-tr-bl overflow-hidden editorial-shadow h-64 mt-12">
+<img alt="Lush green garden representing sustainable growth" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAaUrCpU0NY5s5CtmaL1GLr7dgXIXKwjoG_0ARYW6fML27hG8LPB0adNERIO9HH04w8CMozEchbLyb_D5Fi3x7itDiapLLS9tZPfvTNyXCcpiPeBfzG1CiXlPdw2SD6tJNDcGVJAr3b94oJXH6Zi3-50ILjzNF0Ymku5Hb0Y5xqaJr89Iao1PvQLkP9skuP6HZqWEQN-SUuOnOFn8e9wI4mCjTYJP8jkTKib7Y7ZthFMI6ko3vTxoSqz4p8gq7zI7yULDQdkK5yVdIJ"/>
+</div>
+</div>
+<!-- Impact Chip Overlap -->
+<div class="absolute bottom-8 left-8 md:-left-8 z-20 bg-surface-container-highest p-6 rounded-xl editorial-shadow max-w-[240px]">
+<div class="flex items-center gap-3 mb-2">
+<div class="w-10 h-10 bg-primary-fixed rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary-fixed">eco</span>
+</div>
+<span class="text-2xl font-bold font-headline text-on-surface">12k+</span>
+</div>
+<p class="text-sm text-on-surface-variant font-medium">Hectares of sustainable farmland restored this year.</p>
+</div>
+</div>
+</section>
+<!-- Foundational Pillars -->
+<section class="bg-surface-container-low py-24 rounded-t-[4rem]">
+<div class="max-w-7xl mx-auto px-8">
+<div class="mb-16 text-center max-w-2xl mx-auto">
+<span class="label-md text-primary font-bold tracking-widest uppercase">OUR CORE VALUES</span>
+<h2 class="text-3xl md:text-4xl font-extrabold font-headline mt-4">The Foundational Pillars</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12">
+<!-- Value 1: Compassion -->
+<div class="group relative pt-12">
+<div class="absolute top-0 left-6 w-16 h-16 leaf-shape-tr-bl bg-primary-container z-10 flex items-center justify-center editorial-shadow">
+<span class="material-symbols-outlined text-on-primary-container text-3xl">favorite</span>
+</div>
+<div class="bg-surface-container-lowest p-8 pt-12 rounded-lg editorial-shadow transition-transform duration-500 group-hover:-translate-y-2 h-full">
+<h3 class="text-xl font-bold font-headline mb-4">Compassion</h3>
+<p class="text-on-surface-variant leading-relaxed">We approach our work with empathy, kindness, and a deep commitment to alleviating suffering and improving lives.</p>
+</div>
+</div>
+<!-- Value 2: Empowerment -->
+<div class="group relative pt-12">
+<div class="absolute top-0 left-6 w-16 h-16 leaf-shape-tl-br bg-secondary z-10 flex items-center justify-center editorial-shadow">
+<span class="material-symbols-outlined text-white text-3xl">bolt</span>
+</div>
+<div class="bg-surface-container-lowest p-8 pt-12 rounded-lg editorial-shadow transition-transform duration-500 group-hover:-translate-y-2 h-full">
+<h3 class="text-xl font-bold font-headline mb-4">Empowerment</h3>
+<p class="text-on-surface-variant leading-relaxed">We believe in empowering youth, women, and girls, equipping them with the social, economic, and financial support needed to achieve self-sufficiency.</p>
+</div>
+</div>
+<!-- Value 3: Integrity -->
+<div class="group relative pt-12">
+<div class="absolute top-0 left-6 w-16 h-16 leaf-shape-tr-bl bg-primary z-10 flex items-center justify-center editorial-shadow">
+<span class="material-symbols-outlined text-on-primary text-3xl">verified_user</span>
+</div>
+<div class="bg-surface-container-lowest p-8 pt-12 rounded-lg editorial-shadow transition-transform duration-500 group-hover:-translate-y-2 h-full">
+<h3 class="text-xl font-bold font-headline mb-4">Integrity</h3>
+<p class="text-on-surface-variant leading-relaxed">We uphold the highest standards of integrity, transparency, and accountability in all our operations and interactions.</p>
+</div>
+</div>
+<!-- Value 4: Collaboration -->
+<div class="group relative pt-12">
+<div class="absolute top-0 left-6 w-16 h-16 leaf-shape-tl-br bg-tertiary-container z-10 flex items-center justify-center editorial-shadow">
+<span class="material-symbols-outlined text-on-tertiary-container text-3xl">handshake</span>
+</div>
+<div class="bg-surface-container-lowest p-8 pt-12 rounded-lg editorial-shadow transition-transform duration-500 group-hover:-translate-y-2 h-full">
+<h3 class="text-xl font-bold font-headline mb-4">Collaboration</h3>
+<p class="text-on-surface-variant leading-relaxed">We recognize the power of partnership in driving positive change, and we actively seek to work with like-minded organizations and individuals.</p>
+</div>
+</div>
+<!-- Value 5: Inclusivity -->
+<div class="group relative pt-12">
+<div class="absolute top-0 left-6 w-16 h-16 leaf-shape-tr-bl bg-primary-fixed-dim z-10 flex items-center justify-center editorial-shadow">
+<span class="material-symbols-outlined text-on-primary-fixed text-3xl">diversity_3</span>
+</div>
+<div class="bg-surface-container-lowest p-8 pt-12 rounded-lg editorial-shadow transition-transform duration-500 group-hover:-translate-y-2 h-full">
+<h3 class="text-xl font-bold font-headline mb-4">Inclusivity</h3>
+<p class="text-on-surface-variant leading-relaxed">We embrace diversity and inclusivity, respecting the unique strengths, experiences, and perspectives of all communities we serve.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Programs Section -->
+<section class="max-w-7xl mx-auto px-8 py-32" id="programs">
+<div class="mb-20 text-center">
+<span class="label-md text-primary font-bold tracking-widest uppercase">OUR INITIATIVES</span>
+<h2 class="text-5xl md:text-6xl font-extrabold font-headline mt-4">Programs</h2>
+</div>
+<div class="relative flex flex-col gap-12 lg:gap-16">
+<!-- Row 1: Capacity Building & Empowerment -->
+<div class="flex flex-col lg:flex-row gap-8 lg:items-center">
+<!-- Capacity Building (Prominent) -->
+<div class="lg:w-3/5 group relative overflow-hidden leaf-card editorial-shadow min-h-[500px] flex items-end">
+<img alt="Empowered woman professional" class="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCBNgjdoOBkCurUrEu8BZZF9sF6_9yteNFvDmnx15tXOBbmoDMv9IPLkzr8UXH7S2N1mmoHERkd85-S9xkMMMX0ZRU2GiKlZrAsxXUyh7jy2uQPtUO9R2VmCXqeBxP-qfk33jW5-8KXtxgJltnoP6xegaFxT2yc6j4hOOcbud74tPS2hUMWjcG0PstvaSLCko_yhv_UvjjL4iBrYFS5OBdx9hZtLJ4O3WdGU6OtrfdOJujCNAkglcvJSR_0iyPt1i2Jw4uJZ1c0UScF"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/95 via-primary/40 to-transparent"></div>
+<div class="relative z-10 p-12 text-on-primary">
+<div class="w-16 h-16 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-4xl">trending_up</span>
+</div>
+<h3 class="text-4xl font-extrabold font-headline mb-4">Capacity Building</h3>
+<p class="max-w-xl text-lg opacity-90 leading-relaxed">Comprehensive workshops for self-organization, leadership development, and essential life skills designed to spark generational community growth.</p>
+</div>
+</div>
+<!-- Empowerment -->
+<div class="lg:w-2/5 flex flex-col gap-8">
+<div class="bg-secondary-fixed p-10 leaf-card-reverse editorial-shadow hover:-translate-y-2 transition-transform duration-500 h-full group">
+<div class="w-14 h-14 bg-secondary rounded-full flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-white">diversity_1</span>
+</div>
+<h3 class="text-2xl font-bold font-headline text-on-secondary-fixed mb-4">Empowerment</h3>
+<p class="text-on-secondary-fixed-variant leading-relaxed">Providing scholarships and mentorship for youth and women to ensure long-term independence and creative freedom.</p>
+</div>
+</div>
+</div>
+<!-- Row 2: Development, Health, Relief -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Development -->
+<div class="bg-surface-container-high p-10 rounded-3xl editorial-shadow hover:bg-tertiary-fixed transition-colors duration-500 group">
+<div class="w-14 h-14 bg-tertiary-container rounded-full flex items-center justify-center mb-6 group-hover:bg-tertiary transition-colors">
+<span class="material-symbols-outlined text-white">foundation</span>
+</div>
+<h3 class="text-2xl font-bold font-headline mb-4">Development</h3>
+<p class="text-on-surface-variant leading-relaxed">Infrastructure and clean water programs designed to enhance resilience in rural landscapes and agricultural hubs.</p>
+</div>
+<!-- Health -->
+<div class="bg-surface-container-high p-10 rounded-3xl editorial-shadow hover:bg-primary-fixed transition-colors duration-500 group">
+<div class="w-14 h-14 bg-primary-container rounded-full flex items-center justify-center mb-6 group-hover:bg-primary transition-colors">
+<span class="material-symbols-outlined text-white">health_and_safety</span>
+</div>
+<h3 class="text-2xl font-bold font-headline mb-4">Health &amp; Wellness</h3>
+<p class="text-on-surface-variant leading-relaxed">Healthcare services and wellness programs driving community wellbeing at every stage of life.</p>
+</div>
+<!-- Relief -->
+<div class="bg-stone-900 p-10 rounded-3xl editorial-shadow hover:bg-error transition-colors duration-500 group text-white">
+<div class="w-14 h-14 bg-error rounded-full flex items-center justify-center mb-6 group-hover:bg-white transition-colors">
+<span class="material-symbols-outlined text-white group-hover:text-error">emergency</span>
+</div>
+<h3 class="text-2xl font-bold font-headline mb-4">Emergency Relief</h3>
+<p class="text-white/70 leading-relaxed group-hover:text-white">Immediate aid and long-term recovery strategies during environmental or social crises.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Mission/Impact Section -->
+<section class="max-w-7xl mx-auto px-8 py-24">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+<div class="relative">
+<div class="w-full aspect-square bg-surface-container rounded-full relative overflow-hidden flex items-center justify-center">
+<div class="w-[85%] h-[85%] border-8 border-primary-fixed rounded-full border-t-primary animate-pulse"></div>
+<div class="absolute inset-0 flex flex-col items-center justify-center text-center p-8">
+<span class="text-6xl font-black font-headline text-primary mb-2">94%</span>
+<span class="text-lg font-bold text-on-surface uppercase tracking-widest">Retention Rate</span>
+<p class="text-sm text-on-surface-variant mt-4 max-w-xs">Of our female-led cooperatives achieve financial independence within 18 months.</p>
+</div>
+</div>
+<div class="absolute -top-4 -right-4 bg-secondary-fixed p-6 rounded-2xl editorial-shadow max-w-[200px] leaf-shape-tr-bl">
+<span class="text-3xl font-bold text-on-secondary-fixed font-headline">450+</span>
+<p class="text-xs font-bold text-on-secondary-fixed-variant uppercase mt-1">Villages Reached</p>
+</div>
+<div class="absolute -bottom-8 -left-8 bg-surface-container-highest p-6 rounded-2xl editorial-shadow max-w-[220px]">
+<div class="flex -space-x-3 mb-3">
+<img alt="Profile photo" class="w-10 h-10 rounded-full border-2 border-white object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDNvB48u2yRAZHoPTOvk3hq8mXPSwg8GUpgB3OlIc7p9z9KpliUPVQClz9lZt9DaBMf5Ufkt6PwJDsdK0Km9yMz90wprzNrZYfvHvuzbZ97SBPefClH9I2jQK4zEi1tWdC4WtNwDx6Ipodqu04bkxmefN1ZD3YznL6LCvKDIaI9GWC6hv_KB81QL6NvYH80nKaOu9btMCo-Nq7IEbaY2oVnvIZ_z_IIe-WoYD_Y498Az22AVBxMVKeWea1WGMcGPFJSjW_wx5_GCloc"/>
+<img alt="Profile photo" class="w-10 h-10 rounded-full border-2 border-white object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA3PPONGgIH68HP5G81d0JIgZZorI-tXhHIfSkAuF4lDDjwTGpQgnSvE5wLzCluXMStRapshC-EWFMKJBnP2SbPIV7wni-VMFblZu2I3RhDbL7VWSz0Oc7R9RKoHHYrt99ohdK0ixWZaQpyPKqdvlf9Zcp5yoEi1ubuSHJBAI7mWzVpocxKgfz8Itz0nBeFkvPenYqb_UXjiySD3bm4wlWTacteetXh-l6XxwSFTATTSsSMw1C9mwlBy7mUHUIR9iVw8S5NqmagUXSl"/>
+<img alt="Profile photo" class="w-10 h-10 rounded-full border-2 border-white object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBZVdqOiJiRh_NdTAxFel3PM_O6AU3WsFlDPZPiKx9o3V4W-IycLyGHO7NZzRK-Kwbd0ntN4dQZ6Af_SplNHqcQ-FVNw-IsleFJXlVTxjrcZMWNEypqvdsyKSxnjDRm6gL4KT4nOh7fmPbKmBaYnc7PVyJ-6hIQ2ivFJ5X8vyStlkOznb2unYiurqLDbXmnqmrGkJhR0JsjTUVAQrCAi1iaKDWJcUCBwynaUP2tLV7acDl1gy0uMdJbK8q_u0OxS-hH1_AuFviyGXZO"/>
+</div>
+<p class="text-sm font-medium italic">"Blessed Pillars didn't just give us resources, they gave us a voice."</p>
+</div>
+</div>
+<div>
+<span class="label-md text-secondary font-bold tracking-widest uppercase">REAL WORLD CHANGE</span>
+<h2 class="text-4xl md:text-5xl font-extrabold font-headline mt-4 mb-8">Measurable growth, rooted in empathy.</h2>
+<div class="space-y-8">
+<div class="flex gap-6 items-start">
+<div class="mt-1 w-12 h-12 bg-primary-fixed rounded-full flex-shrink-0 flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary-fixed">water_drop</span>
+</div>
+<div>
+<h4 class="text-xl font-bold font-headline mb-2">Resource Equity</h4>
+<p class="text-on-surface-variant leading-relaxed">Redistributing water and energy solutions to marginalized agricultural clusters.</p>
+</div>
+</div>
+<div class="flex gap-6 items-start">
+<div class="mt-1 w-12 h-12 bg-tertiary-fixed rounded-full flex-shrink-0 flex items-center justify-center">
+<span class="material-symbols-outlined text-on-tertiary-fixed">school</span>
+</div>
+<div>
+<h4 class="text-xl font-bold font-headline mb-2">Knowledge Weaving</h4>
+<p class="text-on-surface-variant leading-relaxed">Bridging generational gaps through our 'Wisdom Exchange' mentorship programs.</p>
+</div>
+</div>
+<div class="flex gap-6 items-start">
+<div class="mt-1 w-12 h-12 bg-secondary-fixed rounded-full flex-shrink-0 flex items-center justify-center">
+<span class="material-symbols-outlined text-on-secondary-fixed">paid</span>
+</div>
+<div>
+<h4 class="text-xl font-bold font-headline mb-2">Micro-Endowments</h4>
+<p class="text-on-surface-variant leading-relaxed">Low-interest funding for regenerative start-ups owned by local women.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Testimonials Section (Redesigned) -->
+<section class="py-32 bg-surface-container-low relative overflow-hidden">
+<!-- Organic Background Shapes -->
+<div class="absolute top-20 right-0 w-[40rem] h-[40rem] organic-blob bg-primary-fixed opacity-10 -rotate-12 translate-x-1/3"></div>
+<div class="absolute bottom-20 left-0 w-[30rem] h-[30rem] organic-blob bg-secondary-fixed opacity-10 rotate-12 -translate-x-1/4"></div>
+<div class="max-w-7xl mx-auto px-8 relative z-10">
+<div class="mb-20 text-center lg:text-left">
+<span class="label-md text-primary font-bold tracking-widest uppercase">VOICES OF CHANGE</span>
+<h2 class="text-5xl md:text-6xl font-extrabold font-headline mt-4">Heartfelt Stories</h2>
+</div>
+<div class="flex flex-col lg:flex-row items-center gap-16 lg:gap-8">
+<!-- Main Featured Testimonial -->
+<div class="w-full lg:w-3/5 relative group">
+<div class="absolute -top-12 -left-12 opacity-20 group-hover:opacity-40 transition-opacity">
+<span class="material-symbols-outlined text-[12rem] font-bold text-primary">format_quote</span>
+</div>
+<div class="bg-primary text-on-primary p-12 md:p-16 leaf-card editorial-shadow relative z-20">
+<p class="text-2xl md:text-3xl font-medium italic mb-12 leading-relaxed">
+                            "Through the scholarship program, I've not only gained education but also the confidence to lead my village's council. The support system is unlike any other."
+                        </p>
+<div class="flex items-center gap-6">
+<div class="relative">
+<img alt="Fatima" class="w-20 h-20 rounded-full border-4 border-white/20 object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDNvB48u2yRAZHoPTOvk3hq8mXPSwg8GUpgB3OlIc7p9z9KpliUPVQClz9lZt9DaBMf5Ufkt6PwJDsdK0Km9yMz90wprzNrZYfvHvuzbZ97SBPefClH9I2jQK4zEi1tWdC4WtNwDx6Ipodqu04bkxmefN1ZD3YznL6LCvKDIaI9GWC6hv_KB81QL6NvYH80nKaOu9btMCo-Nq7IEbaY2oVnvIZ_z_IIe-WoYD_Y498Az22AVBxMVKeWea1WGMcGPFJSjW_wx5_GCloc"/>
+<div class="absolute -bottom-1 -right-1 w-6 h-6 bg-secondary-container rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-xs">verified</span>
+</div>
+</div>
+<div>
+<h4 class="font-bold text-xl">Fatima K.</h4>
+<p class="text-sm opacity-80 font-bold uppercase tracking-wider">Youth Representative</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Overlapping Side Testimonials -->
+<div class="w-full lg:w-2/5 flex flex-col gap-8 -mt-8 lg:mt-0">
+<div class="bg-white p-10 leaf-card-reverse editorial-shadow border border-primary/5 hover:scale-105 transition-transform duration-500 relative z-30 lg:-ml-12">
+<div class="absolute top-4 right-8 opacity-10">
+<span class="material-symbols-outlined text-6xl">format_quote</span>
+</div>
+<p class="text-lg italic text-on-surface mb-8 relative z-10">"The clean water initiative changed everything. We no longer spend hours trekking; our children are healthier and back in school."</p>
+<div class="flex items-center gap-4">
+<img alt="Sarah" class="w-14 h-14 rounded-full object-cover border-2 border-primary-fixed" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA3PPONGgIH68HP5G81d0JIgZZorI-tXhHIfSkAuF4lDDjwTGpQgnSvE5wLzCluXMStRapshC-EWFMKJBnP2SbPIV7wni-VMFblZu2I3RhDbL7VWSz0Oc7R9RKoHHYrt99ohdK0ixWZaQpyPKqdvlf9Zcp5yoEi1ubuSHJBAI7mWzVpocxKgfz8Itz0nBeFkvPenYqb_UXjiySD3bm4wlWTacteetXh-l6XxwSFTATTSsSMw1C9mwlBy7mUHUIR9iVw8S5NqmagUXSl"/>
+<div>
+<h4 class="font-bold text-primary">Sarah M.</h4>
+<p class="text-xs text-on-surface-variant font-bold uppercase">Community Head</p>
+</div>
+</div>
+</div>
+<div class="bg-white p-10 leaf-card-reverse editorial-shadow border border-primary/5 hover:scale-105 transition-transform duration-500 relative z-10">
+<div class="absolute top-4 right-8 opacity-10">
+<span class="material-symbols-outlined text-6xl">format_quote</span>
+</div>
+<p class="text-lg italic text-on-surface mb-8 relative z-10">"The micro-endowment gave our textile cooperative the loom we needed to export our work. We are finally self-sufficient."</p>
+<div class="flex items-center gap-4">
+<img alt="Maria" class="w-14 h-14 rounded-full object-cover border-2 border-secondary-fixed" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBZVdqOiJiRh_NdTAxFel3PM_O6AU3WsFlDPZPiKx9o3V4W-IycLyGHO7NZzRK-Kwbd0ntN4dQZ6Af_SplNHqcQ-FVNw-IsleFJXlVTxjrcZMWNEypqvdsyKSnjDRm6gL4KT4nOh7fmPbKmBaYnc7PVyJ-6hIQ2ivFJ5X8vyStlkOznb2unYiurqLDbXmnqmrGkJhR0JsjTUVAQrCAi1iaKDWJcUCBwynaUP2tLV7acDl1gy0uMdJbK8q_u0OxS-hH1_AuFviyGXZO"/>
+<div>
+<h4 class="font-bold text-primary">Maria R.</h4>
+<p class="text-xs text-on-surface-variant font-bold uppercase">Cooperative Founder</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Partners Section -->
+<section class="py-24 max-w-7xl mx-auto px-8">
+<div class="text-center mb-16">
+<span class="label-md text-secondary font-bold tracking-widest uppercase">COLLABORATION</span>
+<h2 class="text-3xl md:text-4xl font-extrabold font-headline mt-4">Our Woven Network of Partners</h2>
+</div>
+<div class="flex flex-wrap justify-center gap-4 max-w-5xl mx-auto">
+<div class="bg-surface-container px-10 py-6 rounded-full flex items-center gap-3 grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all duration-300 border border-primary/5">
+<span class="material-symbols-outlined text-primary text-3xl">eco</span>
+<span class="font-bold text-primary font-headline tracking-tight">GreenSeed</span>
+</div>
+<div class="bg-primary-fixed px-10 py-6 rounded-full flex items-center gap-3 hover:scale-105 transition-all duration-300 editorial-shadow">
+<span class="material-symbols-outlined text-on-primary-fixed text-3xl">public</span>
+<span class="font-bold text-on-primary-fixed font-headline tracking-tight">GlobalReach</span>
+</div>
+<div class="bg-surface-container px-10 py-6 rounded-full flex items-center gap-3 grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all duration-300 border border-primary/5">
+<span class="material-symbols-outlined text-tertiary text-3xl">handshake</span>
+<span class="font-bold text-tertiary font-headline tracking-tight">UnityForce</span>
+</div>
+<div class="bg-secondary-fixed px-10 py-6 rounded-full flex items-center gap-3 hover:scale-105 transition-all duration-300 editorial-shadow">
+<span class="material-symbols-outlined text-on-secondary-fixed text-3xl">diversity_2</span>
+<span class="font-bold text-on-secondary-fixed font-headline tracking-tight">CivicPulse</span>
+</div>
+<div class="bg-surface-container px-10 py-6 rounded-full flex items-center gap-3 grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all duration-300 border border-primary/5">
+<span class="material-symbols-outlined text-primary text-3xl">groups</span>
+<span class="font-bold text-primary font-headline tracking-tight">KindredCollab</span>
+</div>
+<div class="bg-tertiary-fixed px-10 py-6 rounded-full flex items-center gap-3 hover:scale-105 transition-all duration-300 editorial-shadow">
+<span class="material-symbols-outlined text-on-tertiary-fixed text-3xl">volunteer_activism</span>
+<span class="font-bold text-on-tertiary-fixed font-headline tracking-tight">HeartLink</span>
+</div>
+</div>
+</section>
+<!-- CTA Section -->
+<section class="max-w-7xl mx-auto px-8 mb-24">
+<div class="relative bg-primary-container rounded-[3rem] overflow-hidden py-20 px-12 text-center text-on-primary-container editorial-shadow">
+<!-- Background decorative shapes -->
+<div class="absolute top-0 right-0 w-64 h-64 bg-primary rounded-full translate-x-1/2 -translate-y-1/2 opacity-20"></div>
+<div class="absolute bottom-0 left-0 w-80 h-80 leaf-shape-tl-br bg-white translate-x-[-40%] translate-y-[40%] opacity-10"></div>
+<div class="relative z-10 max-w-2xl mx-auto">
+<h2 class="text-4xl md:text-5xl font-extrabold font-headline mb-6">Ready to seed a new future?</h2>
+<p class="text-lg mb-10 opacity-90 leading-relaxed">
+                    Whether you are an individual looking to donate, a brand seeking a partnership, or a community leader ready to grow—we want to hear from you.
+                </p>
+<div class="flex flex-col sm:flex-row gap-4 justify-center">
+<button class="bg-white text-primary px-10 py-4 rounded-full font-bold text-lg hover:bg-opacity-90 transition-all editorial-shadow">
+                        Donate Now
+                    </button>
+<button class="bg-primary text-on-primary px-10 py-4 rounded-full font-bold text-lg border-2 border-primary-fixed/20 hover:bg-primary-container transition-all">
+                        Partner With Us
+                    </button>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-stone-100 dark:bg-stone-950 w-full rounded-t-[3rem] mt-16 tonal-shift-no-border">
+<div class="max-w-7xl mx-auto px-12 py-16 grid grid-cols-1 md:grid-cols-3 gap-12 font-plus-jakarta-sans text-sm leading-relaxed">
+<div class="flex flex-col gap-6">
+<div class="text-xl font-bold text-lime-900 dark:text-lime-100">Blessed Pillars</div>
+<p class="text-stone-500 dark:text-stone-500 max-w-xs">
+                Cultivating sustainable futures through community-led innovation and empathetic support.
+            </p>
+<div class="flex gap-4">
+<a class="w-10 h-10 rounded-full bg-stone-200 dark:bg-stone-800 flex items-center justify-center text-lime-800 hover:scale-110 transition-transform" href="#">
+<span class="material-symbols-outlined">public</span>
+</a>
+<a class="w-10 h-10 rounded-full bg-stone-200 dark:bg-stone-800 flex items-center justify-center text-lime-800 hover:scale-110 transition-transform" href="#">
+<span class="material-symbols-outlined">groups</span>
+</a>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-8">
+<div>
+<h4 class="font-bold text-lime-800 mb-6 uppercase tracking-widest text-[10px]">Foundation</h4>
+<ul class="space-y-4">
+<li><a class="text-stone-500 hover:text-lime-700 transition-all" href="#">About Us</a></li>
+<li><a class="text-stone-500 hover:text-lime-700 transition-all" href="#programs">Programs</a></li>
+<li><a class="text-stone-500 hover:text-lime-700 transition-all" href="#">Annual Report</a></li>
+<li><a class="text-stone-500 hover:text-lime-700 transition-all" href="#">Careers</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-bold text-lime-800 mb-6 uppercase tracking-widest text-[10px]">Connect</h4>
+<ul class="space-y-4">
+<li><a class="text-stone-500 hover:text-lime-700 transition-all" href="#">Contact Us</a></li>
+<li><a class="text-stone-500 hover:text-lime-700 transition-all" href="#">Partnerships</a></li>
+<li><a class="text-stone-500 hover:text-lime-700 transition-all" href="#">Impact News</a></li>
+</ul>
+</div>
+</div>
+<div class="flex flex-col gap-6">
+<h4 class="font-bold text-lime-800 uppercase tracking-widest text-[10px]">Our Newsletter</h4>
+<div class="relative">
+<input class="w-full bg-white dark:bg-stone-900 border-none rounded-full px-6 py-4 text-sm focus:ring-2 focus:ring-lime-800 outline-none" placeholder="Email Address" type="email"/>
+<button class="absolute right-2 top-1.5 bg-lime-800 text-white p-2 rounded-full hover:bg-lime-900">
+<span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+<p class="text-[11px] text-stone-400">© 2024 Blessed Pillars Foundation. Cultivating sustainable futures.</p>
+</div>
+</div>
+<div class="max-w-7xl mx-auto px-12 py-8 border-t border-stone-200/50 flex flex-wrap gap-8 justify-between text-[11px] text-stone-500 uppercase tracking-widest font-bold">
+<div class="flex gap-8">
+<a class="hover:text-orange-800" href="#">Privacy Policy</a>
+<a class="hover:text-orange-800" href="#">Terms of Service</a>
+</div>
+<div>Built with Empathy</div>
+</div>
+</footer>
+</body></html>
